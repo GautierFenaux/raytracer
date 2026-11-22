@@ -20,7 +20,7 @@ A shape stores its material as a `Material*`, a pointer it does not own. `Materi
 
 ## Status
 
-Proposed
+Accepted
 
 ## Consequences
 

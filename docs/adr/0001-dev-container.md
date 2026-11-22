@@ -18,7 +18,7 @@ We develop inside a dev container, described in `.devcontainer/devcontainer.json
 
 ## Status
 
-Proposed
+Accepted
 
 ## Consequences
 

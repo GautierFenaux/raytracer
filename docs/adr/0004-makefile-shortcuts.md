@@ -20,7 +20,7 @@ A small top-level `Makefile` wraps the CMake commands. It does not replace CMake
 
 ## Status
 
-Proposed
+Accepted
 
 ## Consequences
 

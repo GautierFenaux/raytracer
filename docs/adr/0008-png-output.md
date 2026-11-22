@@ -18,7 +18,7 @@ LodePNG is only used in `PngSaver`. The rest of the code depends on the `ImageSa
 
 ## Status
 
-Proposed
+Accepted
 
 ## Consequences
 

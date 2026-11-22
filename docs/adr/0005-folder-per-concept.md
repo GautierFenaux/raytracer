@@ -26,7 +26,7 @@ Includes start from `src/` (for example `#include "geometry/sphere.h"`). The mai
 
 ## Status
 
-Proposed
+Accepted
 
 ## Consequences
 

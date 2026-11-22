@@ -19,7 +19,7 @@ We use CMake (minimum 3.20, C++20) as the build system:
 
 ## Status
 
-Proposed
+Accepted
 
 ## Consequences
 

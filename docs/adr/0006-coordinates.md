@@ -17,7 +17,7 @@ Alternatives:
 
 ## Status
 
-Proposed
+Accepted
 
 ## Consequences
 
