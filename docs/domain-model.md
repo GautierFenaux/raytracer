@@ -85,12 +85,19 @@ classDiagram
 ## Ownership
 
 - The **scene owns its shapes** (`unique_ptr`): they are deleted with the scene.
-- **Shapes do not own their materials** (`Material*`): materials must outlive the scene. See [ADR 0002](adr/0002-a-shape-has-a-material.md).
+- **Shapes do not own their materials** (`Material*`): materials must outlive the scene. See [ADR 9](adr/0009-a-shape-has-a-material.md).
 
 ## Decisions
 
-- [ADR 0001: Save images as PNG with lodepng](adr/0001-png-library.md)
-- [ADR 0002: A shape has a material](adr/0002-a-shape-has-a-material.md)
+- [1. Develop in a dev container](adr/0001-dev-container.md)
+- [2. Build with CMake and run tests with CTest](adr/0002-cmake.md)
+- [3. Use Catch2 for unit tests](adr/0003-catch2.md)
+- [4. Short commands with a Makefile](adr/0004-makefile-shortcuts.md)
+- [5. One folder per concept](adr/0005-folder-per-concept.md)
+- [6. Coordinate convention](adr/0006-coordinates.md)
+- [7. Colour is its own class, not a Vector](adr/0007-colour-class.md)
+- [8. Save images as PNG with LodePNG](adr/0008-png-output.md)
+- [9. A shape has a material](adr/0009-a-shape-has-a-material.md)
 
 ## Not yet in the model
 
