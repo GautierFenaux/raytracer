@@ -98,6 +98,7 @@ classDiagram
 - [7. Colour is its own class, not a Vector](adr/0007-colour-class.md)
 - [8. Save images as PNG with LodePNG](adr/0008-png-output.md)
 - [9. A shape has a material](adr/0009-a-shape-has-a-material.md)
+- [10. Save images as JPEG with stb_image_write](adr/0010-jpeg-output.md)
 
 ## Not yet in the model
 
