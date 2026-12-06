@@ -54,6 +54,7 @@ add_executable(raytracer
     src/material/lambert_shader.cpp
     src/light/light.cpp
     src/io/png_saver.cpp
+    src/io/jpeg_saver.cpp
 )
 target_include_directories(raytracer PRIVATE ${CMAKE_SOURCE_DIR}/src)
 target_link_libraries(raytracer PRIVATE lodepng_lib stb_lib)
@@ -87,6 +88,7 @@ add_executable(tests
     src/material/lambert_shader.cpp
     src/light/light.cpp
     src/io/png_saver.cpp
+    src/io/jpeg_saver.cpp
 )
 target_include_directories(tests PRIVATE ${CMAKE_SOURCE_DIR}/src ${CMAKE_SOURCE_DIR}/tests)
 target_link_libraries(tests PRIVATE Catch2::Catch2WithMain lodepng_lib stb_lib)
