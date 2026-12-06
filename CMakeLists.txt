@@ -34,6 +34,7 @@ add_executable(raytracer
     src/geometry/ray.cpp
     src/geometry/sphere.cpp
     src/geometry/plane.cpp
+    src/geometry/triangle.cpp
     src/scene/scene.cpp
     src/render/camera.cpp
     src/render/image.cpp
@@ -65,6 +66,7 @@ add_executable(tests
     src/geometry/ray.cpp
     src/geometry/sphere.cpp
     src/geometry/plane.cpp
+    src/geometry/triangle.cpp
     src/scene/scene.cpp
     src/render/camera.cpp
     src/render/image.cpp
