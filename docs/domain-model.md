@@ -1,6 +1,6 @@
 # Domain model
 
-State at milestone m1: a scene of shapes, lit by one point light, seen by a pinhole camera.
+State at milestone m2: a scene of shapes, lit by one point light, seen by a pinhole camera, saved as a JPEG file.
 
 ```mermaid
 classDiagram
@@ -29,6 +29,12 @@ classDiagram
     class Plane {
         -Vector point
         -Vector normal
+    }
+    class Triangle {
+        -Vector a
+        -Vector b
+        -Vector c
+        -Plane plane
     }
     class Material {
         <<interface>>
@@ -66,14 +72,27 @@ classDiagram
     Scene *-- "1" Light
     Shape <|-- Sphere
     Shape <|-- Plane
+    Shape <|-- Triangle
+    Triangle *-- "1" Plane : lies in
     Shape --> "1" Material : has
     Material <|-- FlatShader
     Material <|-- LambertShader
     Shape ..> Hit : returns
     Hit --> Material
     ImageSaver <|-- PngSaver
+    ImageSaver <|-- JpegSaver
     ImageSaver ..> Image : saves
 ```
+
+## How a triangle is hit
+
+A `Triangle` lies in a plane, so it holds a `Plane` and reuses it:
+
+1. Its normal is the cross product of two edges, `(b - a) × (c - a)`. The plane goes through `a` with that normal.
+2. The `Plane` finds where the ray reaches it, or returns no hit (parallel ray, plane behind the ray).
+3. The triangle keeps that hit only if the point is on the inner side of all three edges. For each edge, the cross product of the edge with the vector to the point must point the same way as the normal.
+
+The order of the corners sets the side the normal points to: seen from that side, `a`, `b`, `c` turn anticlockwise.
 
 ## How a pixel gets its colour
 
@@ -102,4 +121,4 @@ classDiagram
 
 ## Not yet in the model
 
-Shadows, reflections, several lights, other shapes.
+Shadows, reflections, several lights, meshes made of many triangles.
