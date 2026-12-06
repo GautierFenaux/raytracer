@@ -55,6 +55,7 @@ add_executable(tests
     tests/ray/test_ray.cpp
     tests/geometry/test_sphere.cpp
     tests/geometry/test_plane.cpp
+    tests/geometry/test_triangle.cpp
     tests/scene/test_scene.cpp
     tests/render/test_camera.cpp
     tests/render/test_image.cpp
