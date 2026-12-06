@@ -19,6 +19,7 @@ public:
     friend Vector operator*(double t, const Vector& v);
 
     double dot(const Vector& other) const;
+    Vector cross(const Vector& other) const;
     double length() const;
     Vector normalised() const;
 };
