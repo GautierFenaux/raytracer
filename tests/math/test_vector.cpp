@@ -39,3 +39,14 @@ TEST_CASE("Vector::normalised produces a unit vector", "[vector]") {
     REQUIRE(result.y() == Catch::Approx(4.0 / 5.0));
     REQUIRE(result.z() == Catch::Approx(0.0));
 }
+
+TEST_CASE("Vector::cross is perpendicular to both vectors", "[vector]") {
+    // Two edges of the triangle A(1,1,0), B(4,1,0), C(3,4,0): B - A and C - A.
+    Vector a(3.0, 0.0, 0.0);
+    Vector b(2.0, 3.0, 0.0);
+    Vector result = a.cross(b);
+
+    REQUIRE(result.x() == Catch::Approx(0.0));
+    REQUIRE(result.y() == Catch::Approx(0.0));
+    REQUIRE(result.z() == Catch::Approx(9.0));
+}
