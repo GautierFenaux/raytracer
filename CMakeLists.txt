@@ -27,6 +27,17 @@ endif()
 add_library(lodepng_lib STATIC ${lodepng_SOURCE_DIR}/lodepng.cpp)
 target_include_directories(lodepng_lib PUBLIC ${lodepng_SOURCE_DIR})
 
+# stb is header-only: stb_image_write writes JPEG, stb_image reads it back in the tests
+FetchContent_Declare(
+  stb
+  GIT_REPOSITORY https://github.com/nothings/stb.git
+  GIT_TAG        6b5799bae8a1fe3792691ef4b72ae26434c3e799
+)
+FetchContent_MakeAvailable(stb)
+
+add_library(stb_lib INTERFACE)
+target_include_directories(stb_lib SYSTEM INTERFACE ${stb_SOURCE_DIR})
+
 # Main executable
 add_executable(raytracer
     src/main.cpp
@@ -45,7 +56,7 @@ add_executable(raytracer
     src/io/png_saver.cpp
 )
 target_include_directories(raytracer PRIVATE ${CMAKE_SOURCE_DIR}/src)
-target_link_libraries(raytracer PRIVATE lodepng_lib)
+target_link_libraries(raytracer PRIVATE lodepng_lib stb_lib)
 
 enable_testing()
 
@@ -62,6 +73,7 @@ add_executable(tests
     tests/render/test_image.cpp
     tests/material/test_flat_shader.cpp
     tests/material/test_lambert_shader.cpp
+    tests/io/test_jpeg_saver.cpp
     src/math/Vector.cpp
     src/geometry/ray.cpp
     src/geometry/sphere.cpp
@@ -77,7 +89,7 @@ add_executable(tests
     src/io/png_saver.cpp
 )
 target_include_directories(tests PRIVATE ${CMAKE_SOURCE_DIR}/src ${CMAKE_SOURCE_DIR}/tests)
-target_link_libraries(tests PRIVATE Catch2::Catch2WithMain lodepng_lib)
+target_link_libraries(tests PRIVATE Catch2::Catch2WithMain lodepng_lib stb_lib)
 
 include(CTest)
 include(Catch)
